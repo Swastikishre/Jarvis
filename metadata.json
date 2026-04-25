@@ -1,0 +1,12 @@
+{
+  "name": "Hardware Jarvis",
+  "description": "An AI-powered hardware diagnostic and identification suite with a Cyberpunk aesthetic. Features real-time component scanning, glassmorphism tooltips, and Jarvis voice feedback.",
+  "requestFramePermissions": [
+    "camera"
+  ],
+  "majorCapabilities": [
+    "AI-powered identification",
+    "Real-time object detection",
+    "Voice feedback"
+  ]
+}
