@@ -373,12 +373,17 @@ export default function App() {
   const captureFrame = () => {
     if (!videoRef.current) return null;
     const canvas = document.createElement('canvas');
-    canvas.width = videoRef.current.videoWidth;
-    canvas.height = videoRef.current.videoHeight;
+    // Scale down image to avoid payload limits and proxy XHR errors
+    const targetWidth = 640;
+    const scale = targetWidth / videoRef.current.videoWidth;
+    canvas.width = targetWidth;
+    canvas.height = videoRef.current.videoHeight * scale;
+    
     const ctx = canvas.getContext('2d');
     if (!ctx) return null;
-    ctx.drawImage(videoRef.current, 0, 0);
-    return canvas.toDataURL('image/jpeg', 0.8).split(',')[1];
+    ctx.drawImage(videoRef.current, 0, 0, canvas.width, canvas.height);
+    // Reduce JPEG quality slightly to compress base64 size
+    return canvas.toDataURL('image/jpeg', 0.6).split(',')[1];
   };
 
   const analyzeScene = async (base64Image: string) => {
